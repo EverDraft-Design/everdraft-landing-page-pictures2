@@ -803,12 +803,14 @@ legend { color: var(--gold-soft); padding: 0 .3rem; }
 
 .library-card {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
   align-items: center;
 }
 
 .library-cover-frame {
   width: min(150px, 58vw);
+  max-width: 100%;
   aspect-ratio: 2 / 3;
   justify-self: center;
   display: grid;
@@ -847,7 +849,15 @@ legend { color: var(--gold-soft); padding: 0 .3rem; }
 
 .library-card-body {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: .9rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.library-card .story-meta {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
 }
 
 .library-card-actions {
@@ -1827,14 +1837,6 @@ legend { color: var(--gold-soft); padding: 0 .3rem; }
   .following-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .following-item { align-content: start; }
   .library-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .library-card {
-    grid-template-columns: 150px minmax(0, 1fr);
-    align-items: center;
-    column-gap: 1.2rem;
-  }
-  .library-cover-frame {
-    justify-self: start;
-  }
 
   .story-spark-control,
   .chapter-spark-control {
@@ -1844,6 +1846,14 @@ legend { color: var(--gold-soft); padding: 0 .3rem; }
 
 @media (min-width: 980px) {
   .journal-card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .library-card {
+    grid-template-columns: 150px minmax(0, 1fr);
+    align-items: center;
+    column-gap: 1.2rem;
+  }
+  .library-cover-frame {
+    justify-self: start;
+  }
 }
 
 @media (max-width: 640px) {
