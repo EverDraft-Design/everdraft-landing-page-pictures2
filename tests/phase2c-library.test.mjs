@@ -17,8 +17,7 @@ for (const file of requiredFiles) {
 
 const libraryHtml = read('everdraft-site/library/index.html');
 assert.match(libraryHtml, /The EverDraft Library/);
-assert.match(libraryHtml, /A quiet shelf for stories beginning to find their readers\./);
-assert.match(libraryHtml, /The Library is opening gradually as EverDraft’s story tools are built\./);
+assert.doesNotMatch(libraryHtml, /A quiet shelf for stories|The Library is opening gradually/);
 assert.match(libraryHtml, /libraryList/);
 assert.match(libraryHtml, /Create Account/);
 assert.doesNotMatch(libraryHtml, /comment|rating|badge|Storymark|payment|Writer's Nook|Publication Mode|KDP/i);
@@ -67,6 +66,7 @@ assert.match(worker, /libraryPage/);
 assert.match(worker, /publicStoryPage/);
 assert.match(worker, /publicChapterPage/);
 assert.match(worker, /\/library\/index\.html/);
+assert.doesNotMatch(worker, /A quiet shelf for stories|The Library is opening gradually/);
 assert.doesNotMatch(worker, /bannerWrap|Banner URL|bannerUrl/);
 
 const readme = read('README.md');

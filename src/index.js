@@ -197,7 +197,7 @@ function fallbackHtmlPage({ title, description, navLink, eyebrow, heading, headi
       <section class="auth-panel story-panel" aria-labelledby="${headingId}">
         <p class="eyebrow">${eyebrow}</p>
         <h1 id="${headingId}">${heading}</h1>
-        <p id="storySummary" class="hero-copy">${copy}</p>
+        ${copy === undefined ? '' : `<p id="storySummary" class="hero-copy">${copy}</p>`}
         ${body}
       </section>
     </main>
@@ -342,9 +342,7 @@ function libraryPage() {
     eyebrow: 'EARLY STORY SHELF',
     heading: 'The EverDraft Library',
     headingId: 'library-title',
-    copy: 'A quiet shelf for stories beginning to find their readers.',
-    body: `<p class="library-note">The Library is opening gradually as EverDraft’s story tools are built.</p>
-        <div class="auth-actions top-return-actions">
+    body: `<div class="auth-actions top-return-actions">
           <a class="button-link secondary-link" href="/">Return Home</a>
         </div>
         <div id="libraryList" class="library-grid" aria-live="polite"></div>
