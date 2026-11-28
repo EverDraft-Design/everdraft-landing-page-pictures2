@@ -22,14 +22,16 @@ assert.match(journalDataSource, /VALID_CATEGORY_SLUGS/);
 assert.match(journalDataSource, /isValidArticle/);
 
 assert.equal(featuredArticle.category, 'EVERDRAFT NOTES');
-assert.equal(featuredArticle.title, 'A Direct Line to Your Readers');
-assert.equal(featuredArticle.date, 'September 21, 2026');
-assert.equal(featuredArticle.url, '/journal/a-direct-line-to-your-readers');
+assert.equal(featuredArticle.title, 'A New Way to Read on EverDraft');
+assert.equal(featuredArticle.date, 'November 28, 2026');
+assert.equal(featuredArticle.url, '/journal/mobile-reading-mode');
+assert.ok(journalHtml.includes(`data-featured-title>${featuredArticle.title}</h2>`));
+assert.ok(journalHtml.includes(`href="${featuredArticle.url}" class="button-link" data-featured-link`));
 
-const featuredArticleHtml = read('everdraft-site/journal/a-direct-line-to-your-readers/index.html');
-assert.match(featuredArticleHtml, /<h1 id="article-title">A Direct Line to Your Readers<\/h1>/);
-assert.match(featuredArticleHtml, /<h2>What’s new\?<\/h2>/);
-assert.match(featuredArticleHtml, /new Reader Note waiting/);
+const readerNotesArticleHtml = read('everdraft-site/journal/a-direct-line-to-your-readers/index.html');
+assert.match(readerNotesArticleHtml, /<h1 id="article-title">A Direct Line to Your Readers<\/h1>/);
+assert.match(readerNotesArticleHtml, /<h2>What’s new\?<\/h2>/);
+assert.match(readerNotesArticleHtml, /new Reader Note waiting/);
 
 const readingModeArticleHtml = read('everdraft-site/journal/mobile-reading-mode/index.html');
 assert.match(readingModeArticleHtml, /<h1 id="article-title">A New Way to Read on EverDraft<\/h1>/);
@@ -40,7 +42,7 @@ assert.equal(journalArticles.length, 7);
 assert.deepEqual(
   journalArticles.map((article) => article.title),
   [
-    'A New Way to Read on EverDraft',
+    'A Direct Line to Your Readers',
     'Write, Grow, Connect',
     'What to Do With a Story Sitting in Google Docs',
     'Where Can I Find Support as a Writer?',
@@ -53,7 +55,7 @@ assert.deepEqual(
 assert.deepEqual(
   journalArticles.map((article) => article.url),
   [
-    '/journal/mobile-reading-mode',
+    '/journal/a-direct-line-to-your-readers',
     '/journal/write-grow-connect',
     '/journal/story-sitting-in-google-docs',
     '/journal/writer-support',
