@@ -35,6 +35,7 @@ const status = document.getElementById('profileStatus');
 const saveButton = document.getElementById('saveProfileButton');
 const logoutButton = document.getElementById('logoutButton');
 const memberTools = document.getElementById('memberTools');
+const journalModerationLink = document.getElementById('journalModerationLink');
 const pinboardSummary = document.getElementById('pinboardSummary');
 const followingPanel = document.getElementById('followingPanel');
 const followingStoriesList = document.getElementById('followingStoriesList');
@@ -66,6 +67,10 @@ function fillProfile(profile) {
   avatarUrl.textContent = profile.avatar_url || 'Not set';
   profileState.textContent = isProfileComplete(profile) ? 'Profile ready' : 'Needs a few details';
   memberTools.hidden = false;
+  if (journalModerationLink && profile.role === 'admin') {
+    journalModerationLink.hidden = false;
+    journalModerationLink.classList.add('button-link', 'secondary-link');
+  }
   form.hidden = false;
 }
 

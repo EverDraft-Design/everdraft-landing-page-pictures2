@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Journal Replies — EverDraft</title>
+    <link rel="icon" type="image/png" href="/favicon/favicon.png" />
+    <link rel="stylesheet" href="/styles.css?v=4" />
+    <link rel="stylesheet" href="/journal/replies.css" />
+  </head>
+  <body>
+    <div class="site-bg" aria-hidden="true"></div>
+    <main class="auth-main story-main">
+      <section class="auth-panel story-panel journal-moderation" aria-labelledby="moderation-title">
+        <h1 id="moderation-title">Journal Replies</h1>
+        <div class="auth-actions">
+          <a href="/account/" class="button-link secondary-link">Back to Account</a>
+          <a href="/journal/" class="button-link secondary-link">View Journal</a>
+        </div>
+        <p id="moderation-status" class="form-status" role="status">Checking access…</p>
+        <div id="journal-moderator" hidden>
+          <section aria-labelledby="queue-title">
+            <h2 id="queue-title">Moderate replies</h2>
+            <div class="auth-actions">
+              <button type="button" class="secondary-button" data-queue="pending" aria-pressed="true">Pending</button>
+              <button type="button" class="secondary-button" data-queue="approved" aria-pressed="false">Approved</button>
+            </div>
+            <div id="moderation-list" class="journal-reply-list"></div>
+            <button type="button" id="moderation-more" class="secondary-button" hidden>Load more replies</button>
+          </section>
+          <section aria-labelledby="discussions-title">
+            <h2 id="discussions-title">Discussions by entry</h2>
+            <div id="moderation-discussions" class="journal-reply-list"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/account/journal-replies/moderation.js"></script>
+  </body>
+</html>

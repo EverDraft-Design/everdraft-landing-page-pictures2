@@ -1,0 +1,46 @@
+.journal-replies {
+  max-width: 68ch;
+  margin: 2rem auto 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.journal-reply-list {
+  display: grid;
+  gap: .65rem;
+  margin-block: .65rem;
+}
+
+.journal-reply,
+.journal-discussion-setting {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: .7rem;
+  padding: .85rem 1rem;
+}
+
+.journal-reply-byline {
+  margin: 0 0 .4rem;
+  color: var(--gold-soft);
+  overflow-wrap: anywhere;
+}
+
+.journal-reply-body {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.journal-reply-form { margin-top: .85rem; }
+.journal-reply-form textarea { resize: vertical; }
+.journal-moderation section { margin-top: 1.4rem; }
+.journal-moderation [aria-pressed="true"] { border-color: var(--gold); }
+.journal-moderation .journal-reply .auth-actions { margin-top: .6rem; }
+
+.journal-discussion-setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .6rem;
+}
