@@ -15,6 +15,14 @@ export const journalArticles = [
   {
     category: "EVERDRAFT NOTES",
     categorySlug: "everdraft-notes",
+    title: "A New Way to Read on EverDraft",
+    date: "November 28, 2026",
+    excerpt: "I’ve added a mobile Reading Mode to make it easier for friends and family to read the stories we share.",
+    url: "/journal/mobile-reading-mode"
+  },
+  {
+    category: "EVERDRAFT NOTES",
+    categorySlug: "everdraft-notes",
     title: "Write, Grow, Connect",
     date: "Month Day, Year",
     excerpt: "Placeholder excerpt for the guiding pillars of EverDraft.",

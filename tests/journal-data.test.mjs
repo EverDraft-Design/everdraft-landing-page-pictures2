@@ -10,7 +10,7 @@ const journalDataSource = read('everdraft-site/assets/journal-data.js');
 const { featuredArticle, journalArticles } = await import('../everdraft-site/assets/journal-data.js');
 
 assert.match(journalHtml, /id="journal-grid"/);
-assert.match(journalHtml, /type="module" src="\/assets\/journal-data\.js"/);
+assert.match(journalHtml, /type="module" src="\/assets\/journal-data\.js(?:\?v=\d+)?"/);
 assert.match(journalHtml, /data-filter="all"/);
 assert.match(journalHtml, /data-filter="everdraft-notes"/);
 assert.match(journalHtml, /data-filter="writers-lantern"/);
@@ -31,10 +31,16 @@ assert.match(featuredArticleHtml, /<h1 id="article-title">A Direct Line to Your 
 assert.match(featuredArticleHtml, /<h2>What’s new\?<\/h2>/);
 assert.match(featuredArticleHtml, /new Reader Note waiting/);
 
-assert.equal(journalArticles.length, 6);
+const readingModeArticleHtml = read('everdraft-site/journal/mobile-reading-mode/index.html');
+assert.match(readingModeArticleHtml, /<h1 id="article-title">A New Way to Read on EverDraft<\/h1>/);
+assert.match(readingModeArticleHtml, /Enter Reading Mode/);
+assert.match(readingModeArticleHtml, /Carley/);
+
+assert.equal(journalArticles.length, 7);
 assert.deepEqual(
   journalArticles.map((article) => article.title),
   [
+    'A New Way to Read on EverDraft',
     'Write, Grow, Connect',
     'What to Do With a Story Sitting in Google Docs',
     'Where Can I Find Support as a Writer?',
@@ -47,6 +53,7 @@ assert.deepEqual(
 assert.deepEqual(
   journalArticles.map((article) => article.url),
   [
+    '/journal/mobile-reading-mode',
     '/journal/write-grow-connect',
     '/journal/story-sitting-in-google-docs',
     '/journal/writer-support',
@@ -68,6 +75,7 @@ for (const article of journalArticles) {
 assert.deepEqual(
   journalArticles.map((article) => article.categorySlug),
   [
+    'everdraft-notes',
     'everdraft-notes',
     'writers-lantern',
     'writers-lantern',
