@@ -170,6 +170,16 @@ async function loadChapter() {
     chapterContent.hidden = false;
     setNavLink(previousChapterLink, story, previousChapter, 'Previous Chapter');
     setNavLink(nextChapterLink, story, nextChapter, 'Next Chapter');
+    import('./reading-mode.js').then(({ mountReadingMode }) => mountReadingMode({
+      source: chapterContent,
+      title: chapterTitle.textContent,
+      previousChapterLink,
+      nextChapterLink,
+      sparkControl: chapterSparkControl,
+      notePanel
+    })).catch(() => {
+      // Reading Mode is optional. The standard reader is already available.
+    });
     await Promise.all([
       mountChapterSparkControl(chapterSparkControl, story, chapter),
       mountFollowControls(chapterFollowControls, story, { compact: true, mode: 'story' }),
